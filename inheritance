@@ -1,0 +1,35 @@
+# Base Class
+class Book:
+    def __init__(self, title, author, pages):
+        self.title = title
+        self.author = author
+        self._pages = pages  # Protected attribute
+
+    def book_info(self):
+        return f"'{self.title}' by {self.author}, {self._pages} pages"
+
+    def read(self):
+        return f"Reading '{self.title}'... 📖"
+
+# Subclass using Inheritance
+class EBook(Book):
+    def __init__(self, title, author, pages, file_size):
+        super().__init__(title, author, pages)
+        self.file_size = file_size  # In MB
+
+    def book_info(self):
+        base_info = super().book_info()
+        return f"{base_info} | File Size: {self.file_size}MB"
+
+    def download(self):
+        return f"Downloading '{self.title}'... 💾"
+
+# Example usage
+hardcopy = Book("The Silent Patient", "Alex Michaelides", 336)
+kindle = EBook("Atomic Habits", "James Clear", 320, 5)
+
+print(hardcopy.book_info())
+print(hardcopy.read())
+
+print(kindle.book_info())
+print(kindle.download())
